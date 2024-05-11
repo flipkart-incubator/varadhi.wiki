@@ -16,7 +16,7 @@ All Varadhi resources are organized hierarchically. At the bottom of this hierar
 
 A Varadhi tenant is onboarded by creating an Org entity into resource hierarchy and further administering all resources under this org entity.  Below diagram shows an example Varadhi resource hierarchy of an org named “some-ecom”.
 
-<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/resource-hierachy-tenancy-model.png" width=30% height=30%>
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/resource-hierachy-tenancy-model.png" width=40% height=40%>
 
 ## Org Resource
 Org (Organization) resource represents an organization (e.g. a company) and is at the root of the Varadhi resource hierarchy. Org resource is a prerequisite for creating additional Varadhi resources. Org resources can have one or more team resources.
