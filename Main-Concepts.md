@@ -39,7 +39,10 @@ For more details on Topic, refer
 
 ## Subscription
 Subscription is a named resource in Varadhi which defines how messages from a topic are delivered to the consumer application. A consumer application needs a Subscription, which subscribes to the given topic and consumes messages published to it by delivering them to the endpoint specified in the Subscription entity. A given topic can have one or more subscriptions and each one of them is independent of the other.
+
 <img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Subscription.png" width=40% height=40%>
+
+&nbsp;
 
 In Varadhi Subscriptions are push based i.e. subscriptions are responsible for delivering the messages to the configured endpoint and track successful or failed delivery.
 
@@ -50,7 +53,10 @@ When a subscription delivers a message to a consumer application, message delive
 Note, for ordered consumption Varadhi ensures order is maintained even across retriable and non-retraible failures as well.
 
 At high level, a Subscription’s message delivery can be seen as -
+
 <img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/MessageDelivery.png" width=40% height=40%>
+
+&nbsp;
 
 A subscription can be created under a Project and is identified by its full name.
 ```
