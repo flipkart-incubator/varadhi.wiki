@@ -1,24 +1,81 @@
-# Message
-TODO: Message's anatomy
+Varadhi is a reliable and durable MessageBus which provides a RESTful API for application integration. The entities which provides the messaging capabilities are Messages, Topics, Subscriptions and Queues.
+## Message
+Data is transferred from publisher to consumer in the form of a Message via message bus, i.e.  messages are produced from the publisher applications and consumed by the consumer applications and message bus works as an intermediary. Thus a Message is a basic entity of any messaging system and it can contain anything which relates to publisher/consumer applications e.g. an event of interest, db change, async api call etc.
 
-# Varadhi Topic
+As Varadhi is a RESTBus on top of a message broker with a functionality of application integration, a Message in Varadhi generally translates to an API payload and its associated metadata. In Varadhi, message is a two part entity
+- **Payload:**  This is data or payload carried by the message in the form of raw bytes. Varadhi doesn’t understand and attach any semantics to payload, however this can change in future.
+- **Metadata:** This is in the form of request headers. Request headers can be used to define how Varadhi should handle the message. For details on how Varadhi handles message headers, refer <>
 
-It is a named resource where owner of the topic can produce messages to using any protocol of their choice. As of currently varadhi supports HTTP 1.1/2 & gRPC.
+For more details on message, refer
+- Message Headers in Varadhi
+- How to produce a message to a Varadh
 
-Varadhi Topic can be created under a project and is identified by the full name which looks like 
+## Varadhi Topic
+
+Topic is a named entity (or resource) in Varadhi to which messages are produced or it can also be considered as a stream of messages. When a publisher application produces messages to Varadhi, it targets a specific Topic (or Queue). One or more consumer applications also subscribe to a specific topic for consuming the messages, and all of them are eligible to receive exactly the same set of messages.
+
+Topic can be created under a Project and is identified by its full name
+
 ```
 {project_name}/{topic_name}
 ```
+Since the Project is globally unique, the fully qualified topic name is also globally unique for a given Varadhi deployment.
 
-TODO. topic's configuration.
+Topic has below main properties.
+- **Name:** This is the name of the Topic and also acts as a Topic’s identifier. It is immutable. Topic’s full name “{project_name}/{topic_name}” is also globally unique.
+- **Grouped:** If set, indicates this topic supports message ordering. Consumers will receive the messages published to the topic, in the order of produce. For more details on message ordering refer <>
+- **Capacity Policy:** This includes resource allocation details for the Topic and defines how much storage and n/w capacity (produce throughput) is available for this topic. System can enforce guard rails, to throttle message produce to a topic when it crosses allocated capacity.
 
-# Subscription
+Topics enable below somewhat similar integration pattern over messaging
+- **Pub/Sub:** Publish/Subscribe pattern allows services to communicate asynchronously which decouples message publisher services (Producers)  from message consumer services (Subscribers).
+- **BroadCast:** Topic allows more than one application to subscribe for the messages produced to a given topic. Thus Topic enables one to many communication pattern or a broadcast pattern.
+- **Choreography:** Publisher’s responsibility is to produce a message to a given topic in a fire and forget manner. Once a message is produced, individual consumers receive and process messages independent of others and publishers. This is similar to the Choreography pattern with nothing centrally controlled.
+
+For more details on Topic, refer
+- How to create & manage a Topic
+- How to produce a message to a Topic.
+- How to consume a message from the Topic.
+- Message Ordering
+
+## Subscription
+Subscription is a named resource in Varadhi which defines how messages from a topic are delivered to the consumer application. A consumer application needs a Subscription, which subscribes to the given topic and consumes messages published to it by delivering them to the endpoint specified in the Subscription entity. A given topic can have one or more subscriptions and each one of them is independent of the other.
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Subscription.png" width=40% height=40%>
+
+In Varadhi Subscriptions are push based i.e. subscriptions are responsible for delivering the messages to the configured endpoint and track successful or failed delivery.
+
+When a subscription delivers a message to a consumer application, message delivery can either succeed or fail. Delivery failure could be because of multiple reasons e.g. transient errors, consumer application degradation, authn/authz failures etc. These failures can be classified as below -
+- **Retriable failure (or, Soft failures):** Depending on Subscription’s configured RetryPolicy, delivery can be auto re-attempted for some kind of failures. Applications can use this to recover from transient failures which they expect to message consumption to succeed on retry. Varadhi supports up to 3 retries for such failure. These redelivery are attempted by moving the messages to Subscription’s internal Retry Queues. For more details, refer <>
+- **Non retriable failure (or, Hard failures):** If an application can not consume messages without taking some explicit actions, then these failures are considered as non retriable failure or hard failures. In such cases, Varadhi sends these messages to Subscription’s Dead Letter Queues from where application can ask to redeliver such messages once endpoint has been deemed fixed.
+
+Note, for ordered consumption Varadhi ensures order is maintained even across retriable and non-retraible failures as well.
+
+At high level, a Subscription’s message delivery can be seen as -
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/MessageDelivery.png" width=40% height=40%>
+
+A subscription can be created under a Project and is identified by its full name.
+```
+{project_name}/{subscription_name}
+```
+
+Subscription has below main properties
+- **Name:** This is the name of the Subscription and also acts as a Subscription’s identifier. It is immutable. Topic’s full name “{project_name}/{subscription_name}” is also globally unique.
+- **Topic:** This is the topic’s full name to which this subscription is subscribing. This is immutable.
+- **Endpoint:** This specifies how a message should be delivered to the consumer application. This includes protocol and endpoint related details.
+- **RetryPolicy:** Configures what kind of failures would be treated as retriable and how redelivery should be attempted.
+- **ConsumptionPolicy:** Configurations on messages delivery behavior  in terms of expected latencies, parallelism, preference for failure recovery, degradation configurations etc.
+- **Grouped:**  If subscribed Topic supports message ordering, a Subscription can choose to have either an ordered or unordered delivery of the messages. If set, ordered delivery will be performed.
 
 
-# Queue
+For more details on Subscription, refer
+- How to create and manage a Subscription
+- Handling retriable and non retriable consumption failures.
+- How to manage dead letter queue
+- Lifecycle of a message in Varadhi
 
-# Retry Queues
+## Queue
 
-# Dead Letter Queues
+## Retry Queues
 
-# Filters
+## Dead Letter Queues
+
+## Filters
