@@ -64,7 +64,7 @@ A subscription can be created under a Project and is identified by its full name
 ```
 
 Subscription has below main properties
-- **Name:** This is the name of the Subscription and also acts as a Subscription’s identifier. It is immutable. Topic’s full name “{project_name}/{subscription_name}” is also globally unique.
+- **Name:** This is the name of the Subscription and also acts as a Subscription’s identifier. It is immutable. Subscription’s full name “{project_name}/{subscription_name}” is also globally unique.
 - **Topic:** This is the topic’s full name to which this subscription is subscribing. This is immutable.
 - **Endpoint:** This specifies how a message should be delivered to the consumer application. This includes protocol and endpoint related details.
 - **RetryPolicy:** Configures what kind of failures would be treated as retriable and how redelivery should be attempted.
