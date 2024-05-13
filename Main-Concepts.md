@@ -79,6 +79,45 @@ For more details on Subscription, refer
 - Lifecycle of a message in Varadhi
 
 ## Queue
+Queue is a named resource in Varadhi that encompasses only one topic-subscription pair and messages carry the endpoint information where 
+it needs to be delivered. It internally has a topic to which publishers produce messages and an auto created subscription which delivers 
+messages to subscribers. As subscriptions are auto created, users can’t create Subscriptions on queue.
+
+Unlike subscription, queue doesn’t have a fixed subscribing application, instead message is associated with endpoint information to which
+ it should be delivered. Hence Queue enables P2P communication pattern and a single message can only be delivered to a single subscribing application.
+
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Queue.png" width=40% height=40%>
+
+&nbsp;
+
+**Callback:** Queues optionally support call back feature. If configured, it enables the publisher to receive a response from the subscribing
+ application when a message is delivered. This allows request/response kind of communication between publisher and subscriber. A response
+ message will also be delivered asynchronously and has the same guarantees as a request message.
+
+In all other aspects the queue is similar to Topic-subscription pair and would have similar properties & behavior w.r.to quota, throttling,
+ message ordering, failure handling etc.
+
+Queue can be created under a Project and is identified by its full name 
+```
+{project_name}/{queue_name}
+```
+Since the Project is globally unique, the fully qualified queue name is also globally unique for a given Varadhi deployment.
+
+Queue enable below integration pattern over messaging
+- **Point-to-Point (P2P):** Each message published to the queue carries the endpoint information to which it should be delivered i.e. 
+publisher decides the subscribing application for each message and Varadhi adheres to this contract. 
+- **Request/Response:** Optional callback feature of queue allows a publisher to receive a response on message delivery from the subscribing 
+application. When enabled, this enables asynchronous request/response integration pattern between publisher and subscriber applications.
+- **Orchestration:** Varadhi itself doesn’t provide orchestration flow, but it can enable an application to behave as a central orchestrator
+ by combining both P2P and Request/Response patterns to orchestrate a flow. To execute a flow, it can send messages to individual participants
+ in the flow and decide the next action/step based on the response received.
+
+Use Varadhi Queues if the use case aligns with any one of the above patterns, otherwise prefer messaging via Topic and subscription.
+
+For more details on Queue, refer
+- Understanding the Queue callbacks. 
+- How to create and manage a Queue.
+- How to configure callbacks on Queue.
 
 ## Retry Queues
 
