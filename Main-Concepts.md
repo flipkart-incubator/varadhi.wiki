@@ -124,3 +124,19 @@ For more details on Queue, refer
 ## Dead Letter Queues
 
 ## Filters
+Varadhi supports server side message filtering. Publishers produce a lot of messages to the topic but the subscriber might be interested in
+ selected messages. Subscriber can configure a subscription with a filter to receive messages it is interested in. Subscription filters are
+ evaluated on message headers associated with the message. A topic can have multiple subscriptions and each subscription can have its own
+ filter.
+
+A filter is a condition, which needs to evaluate to True for a message to be delivered to the subscription. Filter is evaluated only on the
+ first delivery attempt for the message. Any subsequent delivery attempt (either due to Retry or Dead letter) will not evaluate the filter
+ condition again for the same message.
+
+Messages which don't match filter condition are considered delivered for all internal bookkeeping  purposes. 
+
+Filters are only supported for Topic/Subscriptions and Queues don't have message filtering capabilities.
+
+For more details on Filter, refer
+- Filter condition and Configuring a Subscription filter.
+- How does the Subscription filter work ?
