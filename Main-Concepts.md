@@ -40,7 +40,7 @@ For more details on Topic, refer
 ## Subscription
 Subscription is a named resource in Varadhi which defines how messages from a topic are delivered to the consumer application. A consumer application needs a Subscription, which subscribes to the given topic and consumes messages published to it by delivering them to the endpoint specified in the Subscription entity. A given topic can have one or more subscriptions and each one of them is independent of the other.
 
-<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Subscription.png" width=40% height=40%>
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Subscription.png" width=60% height=60%>
 
 &nbsp;
 
@@ -86,7 +86,7 @@ messages to subscribers. As subscriptions are auto created, users can’t create
 Unlike subscription, queue doesn’t have a fixed subscribing application, instead message is associated with endpoint information to which
  it should be delivered. Hence Queue enables P2P communication pattern and a single message can only be delivered to a single subscribing application.
 
-<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Queue.png" width=40% height=40%>
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Queue.png" width=60% height=60%>
 
 &nbsp;
 
