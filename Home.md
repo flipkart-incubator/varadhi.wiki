@@ -6,9 +6,11 @@ The idea behind Varadhi, or RESTBus, is to take your HTTP API stack and automati
 
 ## Why Varadhi
 
-TODO: expand
+Varadhi provides a standard abstraction over the messaging stack which is easy to integrate with.
 
 <img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Varadhi-Simple-Block.png" width=80%>
+
+A correct integration with a message stack is not easy when each stack has its own conventions, nuances, and libraries. Developers also end up facing common and recurring patterns of failure management, as well as the challenge of maintaining message ordering. Varadhi tries to solve such common patterns centrally.
 
 <img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/Varadhi-Abstraction-Block.png" width=80%>
 
