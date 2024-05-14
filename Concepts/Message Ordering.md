@@ -31,7 +31,7 @@ For example, if the partition had messages with IDs in the format `(GroupId, Mes
 
 Then, Varadhi can deliver them as follows (assuming consumer count / parallelism = 2):    
 
-<img src="./../images/OrderedDelivery.png" width=80%>
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/OrderedDelivery.png" width=80%>
 
 Note that, the messages from group "g2" end up being delivered concurrently with the messages from group "g1". Also note that g4.m7 got delivered before g1.m5 even though g4.m7 was produced after it.
 
@@ -46,7 +46,7 @@ This "failed" state signifies that some previous message of this group has not y
 
 Example: Consider the previous example, where g1.m1 couldn't be delivered and varadhi got a error code (lets say a 5xx in case of HTTP). In such a case this message will be put in RQ for delayed retry (assuming 1 time step delivery below).
 
-<img src="./../images/OrderedDeliveryInFailures.png" width=80%>
+<img src="https://raw.githubusercontent.com/wiki/flipkart-incubator/varadhi/images/OrderedDeliveryInFailures.png" width=80%>
 
 <div style="color:green">green == delivered successful</div>
 <div style="color:red">red ==  delivery failed with non 2xx</div>
