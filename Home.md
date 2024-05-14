@@ -14,9 +14,27 @@ TODO: expand
 
 ### Polyglot
 - Integration points are flexible. Supports HTTP 1.1/2, gRPC.
-- Various messaging stacks can be supported. By default, we are adding Aapache Pulsar & Apache Kafka support.
+- Various messaging stacks can be supported. By default, we are adding Apache Pulsar & Apache Kafka support.
 
 ### Solves complex patterns centrally
-- Solves hard problem of scalibilty & consumer management. Throughput is partition count independent.
-- Manages correct message ordering in the face of failures. The destination apps, does not have to manage states just to keep ordering.
-- Standardized & extensive monitoring & telemetry.
+- Solves the hard problem of scalability & consumer management. Throughput is partition count independent.
+- Manages correct message ordering in the face of failures. The destination apps do not have to manage states just to keep ordering.
+- Standardized & extensive monitoring and telemetry.
+
+## Use cases
+
+## Features
+Please refer to [Roadmap](https://github.com/flipkart-incubator/varadhi/wiki/Roadmap).
+
+## Architecture
+
+## Contributing
+- For new contributors, start by searching for any open [issues](https://github.com/flipkart-incubator/varadhi/issues) / [backlog](https://github.com/orgs/flipkart-incubator/projects/3/views/5). You can also search for [good-first-issues](https://github.com/flipkart-incubator/varadhi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- Start a discussion on the issue, once you choose to work on it and we will help you in all the ways we can.
+- You can also start a [discussion](https://github.com/flipkart-incubator/varadhi/discussions) or a new issue.
+- Refer to [contribution guidelines](https://github.com/flipkart-incubator/varadhi/blob/master/CONTRIBUTING.md).
+
+
+
+
+
