@@ -17,6 +17,6 @@ TODO: expand
 - Various messaging stacks can be supported. By default, we are adding Aapache Pulsar & Apache Kafka support.
 
 ### Solves complex patterns centrally
-- Solves hard problem of scalibilty & consumer management.
+- Solves hard problem of scalibilty & consumer management. Throughput is partition count independent.
 - Manages correct message ordering in the face of failures. The destination apps, does not have to manage states just to keep ordering.
 - Standardized & extensive monitoring & telemetry.
