@@ -40,8 +40,6 @@ You should now see the output from python server like following:
 10.5.5.2 - - [11/Dec/2024 20:03:59] "POST /messages HTTP/1.1" 200 -
 Content-Length: 21
 Host: host.docker.internal:8000
-HTTP2-Settings: AAEAAEAAAAIAAAAAAAMAAAAAAAQBAAAAAAUAAEAAAAYABgAA
-Upgrade: h2c
 User-Agent: Java-http-client/21.0.5
 Content-Type: application/json
 x_restbus_message_id: aa-bb-cc-dd
