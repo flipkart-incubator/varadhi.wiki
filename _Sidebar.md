@@ -1,4 +1,5 @@
 - [Home](https://github.com/flipkart-incubator/varadhi/wiki)
+- [Try Locally](https://github.com/flipkart-incubator/varadhi/wiki/Try-Locally)
 - Concepts
     - [Tenancy Model](https://github.com/flipkart-incubator/varadhi/wiki/Tenanacy-Model)
     - [Main Concepts](https://github.com/flipkart-incubator/varadhi/wiki/Main-Concepts)
