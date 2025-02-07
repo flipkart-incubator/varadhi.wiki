@@ -2,9 +2,6 @@
 
 This document outlines the configuration of message headers used in the `MessageHeaderConfiguration` class, detailing each header's purpose, usage, and how to configure them for proper message handling, validation, and processing.
 
-## Header Configuration
-Each header field serves a specific purpose to maintain the correct flow of metadata in the system. Below are the configuration details:
-
 ### Configuring Headers
 To configure headers, define them in the `configuration.yml` file, which will bootstrap the Varadhi application. Ensure the following:
 
