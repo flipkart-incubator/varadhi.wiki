@@ -10,7 +10,7 @@ The `messageConfiguration` defines the headers used in message processing. It al
 
 The following headers are defined for use:
 
-## Common to Queue / Topic
+## Common Headers to Queue / Topic
 
 | **Header Name**           | **Description**                                                          | **Example**              |
 |---------------------------|--------------------------------------------------------------------------|--------------------------|
@@ -24,6 +24,7 @@ The following headers are defined for use:
 | **Produce Timestamp**      | Timestamp indicating when the message was produced.                     | `X_PRODUCE_TIMESTAMP`   |
 
 ### Queue Specific
+For queue we need to relay additional information like uri and method to use to deliver message
 
 | **Header Name**           | **Description**                                                          | **Example**              |
 |---------------------------|--------------------------------------------------------------------------|--------------------------|
@@ -31,6 +32,7 @@ The following headers are defined for use:
 | **Http Method**            | Specifies the HTTP method (e.g., GET, POST).                            | `X_HTTP_METHOD`         |
 
 ### Callback specific
+We support callbacks on response code received by endpoint and there are headers associated with this feature
 | **Header Name**           | **Description**                                                          | **Example**              |
 |---------------------------|--------------------------------------------------------------------------|--------------------------|
 | **Callback Codes**         | JSON format to enable callback based on HTTP response codes.            | `X_CALLBACK_CODES`      |
@@ -40,7 +42,7 @@ The following headers are defined for use:
 
 
 
-### Configuration Settings
+## Configuration Settings
 
 | **Configuration Name**           | **Description**                                                          | **Example**                  |
 |----------------------------------|--------------------------------------------------------------------------|----------------------------|
