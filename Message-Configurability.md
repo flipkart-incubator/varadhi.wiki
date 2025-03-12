@@ -12,20 +12,21 @@ The following headers are defined for use:
 
 | **Header Name**                | **Description**                                                          | **Example**                | **For (Queue or Topic)**   |
 |---------------------------------|--------------------------------------------------------------------------|----------------------------|----------------------------|
-| **allowedPrefix**               | List of valid prefixes for header names.                                 | `["X_", "X-"]`             | Both                       |
-| **msgId**                       | Unique ID for tracking and correlation of messages.                     | `X_MESSAGE_ID`            | Both                       |
-| **groupId**                     | Groups related messages for ordered processing.                         | `X_GROUP_ID`              | Both                       |
-| **callbackCodes**               | JSON format to enable callback based on HTTP response codes.            | `X_CALLBACK_CODES`        | Queue                      |
-| **requestTimeout**              | Defines timeout for requests.                                           | `X_REQUEST_TIMEOUT`       | Both                       |
-| **replyToHttpUri**              | URI for sending callback messages.                                      | `X_REPLY_TO_HTTP_URI`     | Queue                      |
-| **replyToHttpMethod**           | HTTP method for sending callback messages.                              | `X_REPLY_TO_HTTP_METHOD`  | Queue                      |
-| **replyTo**                     | Queue for callback messages based on response codes.                    | `X_REPLY_TO`              | Queue                      |
-| **httpUri**                     | Destination URL for the message.                                        | `X_HTTP_URI`              | Queue                      |
-| **httpMethod**                  | Specifies the HTTP method (e.g., GET, POST).                            | `X_HTTP_METHOD`           | Queue                      |
-| **httpContentType**             | Specifies the content type of the message (e.g., application/json).     | `X_CONTENT_TYPE`          | Queue                      |
-| **produceIdentity**             | Specifies the identity of the producer.                                 | `X_PRODUCE_IDENTITY`      | Both                       |
-| **produceRegion**               | Specifies the region from which the message is produced.                | `X_PRODUCE_REGION`        | Both                       |
-| **produceTimestamp**            | Timestamp indicating when the message was produced.                     | `X_PRODUCE_TIMESTAMP`     | Both                       |
+| **Allowed Prefix**               | List of valid prefixes for header names.                                 | `["X_", "X-"]`             | Both                       |
+| **Msg Id**                       | Unique ID for tracking and correlation of messages.                     | `X_MESSAGE_ID`            | Both                       |
+| **Group Id**                     | Groups related messages for ordered processing.                         | `X_GROUP_ID`              | Both                       |
+| **Callback Codes**               | JSON format to enable callback based on HTTP response codes.            | `X_CALLBACK_CODES`        | Queue                      |
+| **Request Timeout**              | Defines timeout for requests.                                           | `X_REQUEST_TIMEOUT`       | Both                       |
+| **Reply To Http Uri**            | URI for sending callback messages.                                      | `X_REPLY_TO_HTTP_URI`     | Queue                      |
+| **Reply To Http Method**         | HTTP method for sending callback messages.                              | `X_REPLY_TO_HTTP_METHOD`  | Queue                      |
+| **Reply To**                     | Queue for callback messages based on response codes.                    | `X_REPLY_TO`              | Queue                      |
+| **Http Uri**                     | Destination URL for the message.                                        | `X_HTTP_URI`              | Queue                      |
+| **Http Method**                  | Specifies the HTTP method (e.g., GET, POST).                            | `X_HTTP_METHOD`           | Queue                      |
+| **Http Content Type**            | Specifies the content type of the message (e.g., application/json).     | `X_CONTENT_TYPE`          | Queue                      |
+| **Produce Identity**             | Specifies the identity of the producer.                                 | `X_PRODUCE_IDENTITY`      | Both                       |
+| **Produce Region**               | Specifies the region from which the message is produced.                | `X_PRODUCE_REGION`        | Both                       |
+| **Produce Timestamp**            | Timestamp indicating when the message was produced.                     | `X_PRODUCE_TIMESTAMP`     | Both                       |
+
 
 
 ### Configuration Settings
