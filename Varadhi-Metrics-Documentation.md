@@ -1,5 +1,3 @@
-# Varadhi Metrics Documentation
-
 ## Overview
 
 Varadhi uses a robust metrics system to provide visibility into application performance, resource utilization, and operational health. This document covers how to enable and use metrics in Varadhi, focusing on JVM and Vert.x metrics.
