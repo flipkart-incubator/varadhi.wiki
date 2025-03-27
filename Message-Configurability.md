@@ -1,10 +1,10 @@
 # Message Configuration Documentation
 
-This document outlines the configuration for message headers and their validation settings in the Varadhi application.
+This document outlines the configuration for message headers and their validations.
 
 ### Message Header Configuration
 
-The `messageConfiguration` defines the headers used in message processing. It also includes properties like maximum header size, request size, and whether to filter non-compliant headers.
+The `messageConfiguration` defines the headers to be used in message production and processing. It also includes properties like maximum header size, request size, and whether to filter non-compliant headers.
 
 ### Header Configuration
 
@@ -12,34 +12,32 @@ The following headers are defined for use:
 
 ## Common Headers to Queue / Topic
 
-| **Header Name**           | **Description**                                                          | **Example**              |
-|---------------------------|--------------------------------------------------------------------------|--------------------------|
+| **Header Name / Config**   | **Description**                                                          | **Example**              |
+|----------------------------|--------------------------------------------------------------------------|--------------------------|
 | **Allowed Prefix**         | List of valid prefixes for header names.                                 | `["X_", "X-"]`           |
-| **Msg Id**                 | Unique ID for tracking and correlation of messages.                     | `X_MESSAGE_ID`          |
-| **Group Id**               | Groups related messages for ordered processing.                         | `X_GROUP_ID`            |
-| **Request Timeout**        | Defines timeout for requests.                                           | `X_REQUEST_TIMEOUT`     |
-| **Http Content Type**      | Specifies the content type of the message (e.g., application/json).     | `X_CONTENT_TYPE`        |
-| **Produce Identity**       | Specifies the identity of the producer.                                 | `X_PRODUCE_IDENTITY`    |
-| **Produce Region**         | Specifies the region from which the message is produced.                | `X_PRODUCE_REGION`      |
-| **Produce Timestamp**      | Timestamp indicating when the message was produced.                     | `X_PRODUCE_TIMESTAMP`   |
+| **Message Id**             | ID for tracking and correlation of messages.                             | `X_MESSAGE_ID`          |
+| **Group Id**               | Messages sharing the group id will be delivered in order .               | `X_GROUP_ID`            |
+| **Request Timeout**        | Defines timeout for message delivery                                     | `X_REQUEST_TIMEOUT`     |
+| **Produce Identity**       | Specifies the identity of the producer.                                  | `X_PRODUCE_IDENTITY`    |
+| **Produce Region**         | Specifies the region from which the message is produced.                 | `X_PRODUCE_REGION`      |
+| **Produce Timestamp**      | Timestamp indicating when the message was produced.                      | `X_PRODUCE_TIMESTAMP`   |
 
-### Queue Specific
-For queue we need to relay additional information like uri and method to use to deliver message
+### Queues
+For queues, Varadhi expects few additional headers per message: 
 
 | **Header Name**           | **Description**                                                          | **Example**              |
 |---------------------------|--------------------------------------------------------------------------|--------------------------|
-| **Http Uri**               | Destination URL for the message.                                        | `X_HTTP_URI`            |
+| **Http Uri**               | Destination destination URL for the message.                            | `X_HTTP_URI`            |
 | **Http Method**            | Specifies the HTTP method (e.g., GET, POST).                            | `X_HTTP_METHOD`         |
 
-### Callback specific
-We support callbacks on response code received by endpoint and there are headers associated with this feature
+### Queue Callbacks
+To configure callbacks per message in the queue, below headers can be used:
 | **Header Name**           | **Description**                                                          | **Example**              |
 |---------------------------|--------------------------------------------------------------------------|--------------------------|
 | **Callback Codes**         | JSON format to enable callback based on HTTP response codes.            | `X_CALLBACK_CODES`      |
-| **Reply To Http Uri**      | URI for sending callback messages.                                      | `X_REPLY_TO_HTTP_URI`   |
+| **Reply To Http Uri**      | Destination URI for sending callback messages.                          | `X_REPLY_TO_HTTP_URI`   |
 | **Reply To Http Method**   | HTTP method for sending callback messages.                              | `X_REPLY_TO_HTTP_METHOD`|
 | **Reply To**               | Queue for callback messages based on response codes.                    | `X_REPLY_TO`            |
-
 
 
 ## Configuration Settings
@@ -47,15 +45,18 @@ We support callbacks on response code received by endpoint and there are headers
 | **Configuration Name**           | **Description**                                                          | **Example**                  |
 |----------------------------------|--------------------------------------------------------------------------|----------------------------|
 | **maxIdHeaderSize**              | Maximum allowed size for `msgId` and `groupId` headers.                  | `100` characters           |
-| **maxRequestSize**               | Maximum allowed size for requests.                                       | `5242880` bytes (5MB)      |
-| **filterNonCompliantHeaders**    | Determines whether headers not following the defined rules will be filtered out. | `true`                     |
+| **maxRequestSize**               | Maximum allowed size for requests (payload + headers)                    | `5242880` bytes (5MB)      |
+| **filterNonCompliantHeaders**    | Determines whether headers not following the defined rules will be filtered out. | `true`             |
 
 ### How to Configure
 
-To configure the message headers in your Varadhi application, you will need to define the configuration in the `configuration.yml` file. Below is an example configuration structure:
+To configure the message headers in Varadhi, you will need to define the configuration in the `configuration.yml` file. Below is an example configuration:
 
 ```yaml
 messageConfiguration:
+  maxIdHeaderSize: 100
+  maxRequestSize: 5242880
+  filterNonCompliantHeaders: true
   headers:
     allowedPrefix: [ "X_", "X-" ]
     msgId: "X_MESSAGE_ID"
@@ -71,6 +72,4 @@ messageConfiguration:
     produceIdentity: "X_PRODUCE_IDENTITY"
     produceRegion: "X_PRODUCE_REGION"
     produceTimestamp: "X_PRODUCE_TIMESTAMP"
-  maxIdHeaderSize: 100
-  maxRequestSize: 5242880
-  filterNonCompliantHeaders: true
+```
