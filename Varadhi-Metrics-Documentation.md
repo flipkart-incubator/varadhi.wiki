@@ -73,7 +73,11 @@ JMX metrics are useful for local development and debugging. They're enabled by d
 
 ### OTLP (OpenTelemetry Protocol)
 
-OTLP provides a unified way to export metrics to various backends.
+OTLP is a standardized protocol for transmitting telemetry data (metrics, logs, and traces) between services and observability backends. 
+
+1. It is a unified transport layer between the application and monitoring systems.
+2. Enables seamless integration with various backends.
+3. Reduces vendor lock-in while standardizing telemetry data collection.
 
 ## JVM Metrics
 
@@ -216,24 +220,6 @@ For production deployments, configure Prometheus and Grafana using the provided 
 cd setup/helm
 helm install varadhi-metrics ./varadhi -f values/metrics.values.yaml
 ```
-
-## Dashboard Examples
-
-### JVM Dashboard
-
-Key JVM metrics to monitor:
-- Heap usage
-- Garbage collection frequency and duration
-- Thread counts
-- Class loading
-
-### Vert.x Dashboard
-
-Key Vert.x metrics to monitor:
-- Event loop delays
-- Event bus message rates
-- Worker pool utilization
-- Cluster health
 
 ## Best Practices
 
