@@ -7,7 +7,7 @@ Make sure you have docker, java 21 and python installed.
 ```bash
 git clone https://github.com/flipkart-incubator/varadhi.git
 cd varadhi
-./gradlew build copyDependencies copyConfigForE2E -x test
+./gradlew build copyDependencies copyE2EConfig -x test
 docker build . --file setup/docker/Dockerfile --tag varadhi.docker.registry/varadhi:latest
 ```
 
