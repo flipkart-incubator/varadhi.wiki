@@ -29,7 +29,7 @@ python3 -c "from http.server import HTTPServer, BaseHTTPRequestHandler; HTTPServ
 curl --request POST \
   --url http://localhost:18488/v1/projects/default_project/topics/default_topic/produce \
   --header 'x_user_id: thanos' \
-  --header 'x_restbus_message_id: aa-bb-cc-dd' \
+  --header 'x_message_id: aa-bb-cc-dd' \
   --data '{
 	"hello": "world"
 }'
